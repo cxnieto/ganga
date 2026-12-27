@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Ganga",
+  "version": "1.0.0",
+  "default_locale": "en",
+  "description": "__MSG_about__",
+  "icons": { "128": "icon.png" },
+  "action": { "default_title": "Ganga", "default_icon": "icon.png" },
+  "background": { "service_worker": "background.js", "type": "module" },
+  "permissions": ["storage", "unlimitedStorage", "alarms", "notifications"],
+  "host_permissions": [
+    "https://api.frankfurter.dev/*",
+    "https://feeds.feedburner.com/*",
+    "https://www.promodescuentos.com/rss/*",
+    "https://www.chollometro.com/rss/*",
+    "https://www.hotukdeals.com/rss/*",
+    "https://www.mydealz.de/rss/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.amazon.com/*", "https://www.amazon.com.mx/*", "https://www.amazon.ca/*", "https://www.amazon.es/*", "https://www.amazon.de/*", "https://www.amazon.co.uk/*", "https://www.amazon.fr/*", "https://www.amazon.it/*", "https://www.amazon.com.br/*"],
+      "js": ["read.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+// Made-up products, to see how the page works before bringing a real list.
+const DAY = 864e5
+const line = (now, ...steps) => { const out = []; for (const [from, to, price] of steps) for (let d = from; d > to; d -= 4) out.push([now - d * DAY, price]); return out }
+const offer = (now, price, history, more = {}) => ({ store: 'www.amazon.com', price, currency: 'USD', coupon: 0, reference: null, delivery: { cost: null, to: 'Panama' }, out: false, when: now, history: [...history, [now, price]], ...more })
+const draw = (bg, shape) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="${bg}"/>${shape}</svg>`)}`
+
+export const example = now => {
+  const item = (asin, title, image, pounds, offers, more = {}) => ({ asin, title, image, pounds, listed: true, sample: true, home: 'www.amazon.com', added: now, offers: Object.fromEntries(offers.map(o => [o.store, o])), ...more })
+  const list = [
+    item('EXAMPLE001', 'Nimbo H700 audífonos con cancelación de ruido', draw('#e7ecff', '<path d="M22 60V50a28 28 0 0 1 56 0v10" fill="none" stroke="#2b3a67" stroke-width="8"/><rect x="14" y="54" width="18" height="28" rx="8" fill="#2b3a67"/><rect x="68" y="54" width="18" height="28" rx="8" fill="#2b3a67"/>'), 1.1, [offer(now, 149, line(now, [100, 60, 219], [60, 30, 209], [30, 2, 215]), { reference: { price: 249, kind: 'list' } }), offer(now, 189, [], { store: 'www.amazon.es', currency: 'EUR' })], { target: 180 }),
+    item('EXAMPLE002', 'Teclado mecánico Trapiche 75 % con luz', draw('#ffe9d6', '<rect x="12" y="34" width="76" height="34" rx="6" fill="#5b3420"/><g fill="#ffd9b0"><rect x="18" y="40" width="9" height="9" rx="2"/><rect x="30" y="40" width="9" height="9" rx="2"/><rect x="42" y="40" width="9" height="9" rx="2"/><rect x="54" y="40" width="9" height="9" rx="2"/><rect x="66" y="40" width="15" height="9" rx="2"/><rect x="18" y="53" width="15" height="9" rx="2"/><rect x="36" y="53" width="30" height="9" rx="2"/><rect x="69" y="53" width="12" height="9" rx="2"/></g>'), 2.4, [offer(now, 79.99, line(now, [110, 2, 79.99]), { reference: { price: 129.99, kind: 'list' } })]),
+    item('EXAMPLE003', 'SSD Cobalto X2 de 2 TB, NVMe', draw('#dff3ea', '<rect x="12" y="38" width="76" height="24" rx="3" fill="#0d5c40"/><rect x="20" y="43" width="22" height="14" fill="#143"/><rect x="46" y="43" width="22" height="14" fill="#143"/><path d="M76 40v20M80 40v20M84 40v20" stroke="#ffd66b" stroke-width="2"/>'), 0.2, [offer(now, 118, line(now, [120, 28, 119], [20, 2, 149]), { reference: { price: 169, kind: 'was' } })]),
+    item('EXAMPLE004', 'Lámpara de escritorio Farol con brazo', draw('#fff6cc', '<path d="M34 82h34M50 82V56L34 38l20-16" fill="none" stroke="#444" stroke-width="6"/><path d="m48 12 24 20-22 8z" fill="#e8a400"/>'), 3.6, [offer(now, 36, line(now, [90, 2, 41]), { coupon: 4 })]),
+    item('EXAMPLE005', 'Mochila Sendero de 28 litros', draw('#e3e0ff', '<rect x="26" y="26" width="48" height="58" rx="14" fill="#4a3fa0"/><path d="M38 28v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#4a3fa0" stroke-width="6"/><rect x="34" y="52" width="32" height="22" rx="5" fill="#8d82e6"/>'), 2.2, [offer(now, 64.9, [], { reference: { price: 89.9, kind: 'list' } })])
+  ]
+  return { items: Object.fromEntries(list.map(i => [i.asin, i])), deals: [{ feed: 'slickdeals', title: 'Trapiche 75% teclado mecánico $58 + Free Shipping', url: 'https://slickdeals.net/', when: now - DAY, price: 58, currency: 'USD', free: true, sample: true }] }
+}
