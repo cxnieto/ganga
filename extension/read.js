@@ -49,7 +49,9 @@ globalThis.GangaRead = (() => {
     const named = rows.find(r => /weight|peso|gewicht|poids/i.test(r) && !/capacity|maximum|recommend|m[aá]ximo|soporta|limit/i.test(r)) ?? rows.find(r => /dimensions|dimensiones|abmessungen/i.test(r))
     const m = named?.match(/([\d.,]+)\s*(pounds?|lbs?|libras?|ounces?|oz|onzas?|kilograms?|kilogramos?|kg|grams?|gramos?|gramm|grammes|g)\b/i)
     if (!m) return null
-    const n = number(m[1]), unit = m[2].toLowerCase()
+    const unit = m[2].toLowerCase()
+    // 2.205 pounds is a little more than two, not two thousand. Only grams come in thousands.
+    const n = /^g/.test(unit) ? number(m[1]) : Number(m[1].replace(/[.,]$/, '').replace(',', '.'))
     if (!n) return null
     const pounds = /^(ou|oz|on)/.test(unit) ? n / 16 : /^k/.test(unit) ? n * 2.20462 : /^g/.test(unit) ? n / 453.592 : n
     return Math.round(pounds * 100) / 100

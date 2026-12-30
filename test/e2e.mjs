@@ -17,7 +17,7 @@ const asked = []
 const answers = {
   'www.amazon.com/hz/wishlist/ls/ABC': list([A, B, C, D].map(line), [E].map(line)),
   [`www.amazon.com/dp/${A}`]: product({ title: names[A], brand: 'Nimbo', price: ['$', '149', '00'], was: '$249.00', weight: '1.1 pounds', send: '$24.50 Shipping & Import Charges to Panama' }),
-  [`www.amazon.com/Some-name/dp/${B}/ref=x`]: product({ title: names[B], brand: 'Trapiche', price: ['$', '79', '99'], was: '$129.99', coupon: 'Apply 10% coupon', weight: '2.4 pounds' }),
+  [`www.amazon.com/Some-name/dp/${B}/ref=x`]: product({ title: names[B], brand: 'Trapiche', price: ['$', '79', '99'], was: '$129.99', coupon: 'Apply 10% coupon', weight: '2.407 pounds' }),
   [`www.amazon.com/dp/B0NOTMINE1`]: product({ title: 'Something else', price: ['$', '20', '00'], was: '$30.00', label: 'Typical price:' }),
   [`www.amazon.com/dp/B0STRANGE1`]: '<!doctype html><body><h1 id="productTitle">A page that changed</h1><div>$ twenty</div>',
   [`www.amazon.es/dp/${A}`]: product({ title: 'Nimbo WH-7000XM auriculares', price: ['€', '96', '00'], to: 'Panamá', send: '12,00 € de envío e importación a Panamá' }),
@@ -84,7 +84,7 @@ await step('catches the inflated one, with its coupon', async () => {
   await amazon.goto(`https://www.amazon.com/Some-name/dp/${B}/ref=x`)
   await box.getByText('Descuento inflado').waitFor()
   assert.equal((await saved('items'))[B].offers['www.amazon.com'].coupon, 8)
-  assert.equal((await saved('items'))[B].pounds, 2.4)
+  assert.equal((await saved('items'))[B].pounds, 2.41)
 })
 await step('reads again when another option is chosen', async () => { await amazon.evaluate(() => window.change('49', '99')); await box.getByText('Oferta de verdad').waitFor(); await amazon.evaluate(() => window.change('79', '99')); await box.getByText('Descuento inflado').waitFor() })
 await step('keeps nothing of a product that is not followed, until asked', async () => {
